@@ -28,7 +28,7 @@ st.write("On vérifie que les adresses fournies par Enedis existent vraiment et 
 
 total = waterfall["rows_to"].iloc[0]
 used = waterfall["rows_to"].iloc[-1]
-axis_start = int(used // 100 * 95)  # the axis does not start at 0, otherwise the losses would be invisible
+axis_start = int(used // 100 * 95) // 100 * 100  # the axis does not start at 0, otherwise the losses would be invisible
 
 # Totals show the number of rows, the other bars show the rows lost
 is_total = waterfall["rows_from"] == 0
@@ -106,5 +106,5 @@ st.caption(
 )
 st.caption(
     "**Préparation des données :** récupérées par appels API, puis traitées en Python. "
-    "Plus de détails dans le README du projet."
+    "Plus de détails dans le [README](https://github.com/datapace95/enedis-conso-elec-lyon) du projet."
 )
